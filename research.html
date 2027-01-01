@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research - Neuron Zenith</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--muted:#62625f;--line:#e3e3e1;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--ink:#f5f5f3;--muted:#a3a39f;--line:#2a2a2a;--soft:#141414}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Manrope,system-ui,sans-serif}
+a{color:inherit}header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+header div{max-width:760px;margin:auto;display:flex;gap:16px;justify-content:space-between;padding:14px 20px;font-size:.88rem;font-weight:600}
+header a{text-decoration:none}#prog{height:2px;background:var(--ink);width:0}
+main{max-width:760px;margin:auto;padding:0 20px 80px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(2.4rem,8vw,3.6rem);margin:56px 0 12px}
+h2{font-size:clamp(1.65rem,5vw,2.2rem);margin:12px 0}h3{font-size:1.15rem;margin:40px 0 10px}
+.muted,.meta,figcaption{color:var(--muted)}.meta,figcaption{font-size:.82rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:32px 0}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;transition:.25s}
+a.card:hover{border-color:var(--ink);translate:0 -4px}.big{display:block;font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1.3}
+article{border-top:1px solid var(--ink);margin-top:72px;padding-top:28px}
+.abs,.learn{background:var(--soft);border-radius:18px;padding:20px 22px;margin:24px 0}
+.abs p,.learn p{margin:6px 0}.tag{font-size:.75rem;font-weight:800;border:1px solid var(--ink);border-radius:99px;padding:2px 10px;display:inline-block}
+figure{margin:28px 0;border:1px solid var(--line);border-radius:18px;padding:20px}
+svg{display:block;width:100%;max-width:520px;margin:auto;fill:var(--ink);font:12px Manrope,system-ui,sans-serif}
+.bar{margin:14px 0;font-size:.88rem}.bar b{float:right}.bar i{display:block;clear:both;height:12px;border-radius:9px;background:var(--ink);width:var(--w)}
+.bar.alt i{background:var(--muted)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+.formula{font-family:ui-monospace,monospace;font-size:.88rem;background:var(--soft);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.seg{display:flex;gap:8px}.seg button{flex:1;font:600 .9rem Manrope,system-ui;padding:10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:10px 0}summary{font-weight:600;cursor:pointer}
+</style></head><body>
+<header><div><a href="index.html#riset">&larr; Neuron Zenith</a><span><a href="#arsitektur">NZ-001</a> &nbsp; <a href="#quantization">NZ-002</a> &nbsp; <a href="#istilah">Istilah</a></span></div><div id="prog" style="padding:0;margin:0"></div></header>
+<main>
+<h1>Research</h1>
+<p class="muted">Eksperimen skala kecil tentang AI yang efisien: apa yang kami ukur, cara kerjanya, dan batas kesimpulannya.</p>
+<div class="cards">
+<a class="card" href="#arsitektur"><span class="meta">NZ-001 · Arsitektur</span><span class="big">−21,1%</span>parameter, dengan loss validasi 3,5% lebih tinggi</a>
+<a class="card" href="#quantization"><span class="meta">NZ-002 · Quantization</span><span class="big">−55%</span>memori pada 4-bit dibanding 16-bit</a>
+</div>
+
+<article id="arsitektur">
+<p class="meta">Neuron Zenith Research · NZ-001 · Desember 2026 · Catatan teknis, belum peer review</p>
+<h2>Lebih hemat parameter, bagaimana kualitasnya?</h2>
+<div class="abs"><span class="tag">Abstrak</span><p>Kami membandingkan dua model bahasa kecil pada teks Wikipedia bahasa Indonesia. Varian hemat memakai satu head key/value serta proyeksi q/o low-rank. Parameternya 21,1% lebih sedikit (8,43 juta vs 10,69 juta), dengan validation loss per karakter 3,5% lebih tinggi (1,120 vs 1,082).</p></div>
+
+<h3>1. Dasar: apa itu attention?</h3>
+<p>Saat memproses teks, model perlu tahu karakter sebelumnya mana yang relevan. Setiap posisi membuat tiga vektor: <b>query</b> (apa yang dicari), <b>key</b> (label isi), dan <b>value</b> (isi yang diambil). Proses ini dijalankan paralel dalam beberapa <b>head</b>.</p>
+
+<h3>2. Ide penghematan pertama: berbagi key/value</h3>
+<p>Pada versi biasa, setiap head query punya pasangan key/value sendiri. Pada versi hemat, semua head memakai satu key/value bersama. Teknik ini disebut <i>multi-query attention</i> (Shazeer, 2019), jadi bukan temuan kami.</p>
+<figure><svg viewBox="0 0 320 190" role="img" aria-label="Delapan head key value terpisah dibandingkan satu key value bersama">
+<text x="0" y="14" font-weight="800">Biasa: 8 query, 8 K/V</text><g id="a"></g>
+<text x="0" y="110" font-weight="800">Hemat: 8 query, 1 K/V</text><g id="b"></g></svg><figcaption>Gambar 1. Lingkaran = head query, kotak = key/value.</figcaption></figure>
+
+<h3>3. Ide penghematan kedua: low-rank</h3>
+<p>Proyeksi q/o adalah matriks berukuran d × d. Versi low-rank menggantinya dengan dua matriks tipis, d × r dan r × d.</p>
+<div class="formula">utuh: d × d &nbsp;→&nbsp; low-rank: 2 × d × r &nbsp;(hemat jika r &lt; d/2)</div>
+<div class="learn"><span class="tag">Coba sendiri</span><p>Ilustrasi dengan d = 384 (bukan konfigurasi eksperimen). Geser nilai r:</p>
+<input type="range" id="r" min="8" max="192" step="8" value="64" aria-label="Nilai rank r"><p id="rout" aria-live="polite"></p></div>
+
+<h3>4. Metode</h3>
+<p>Model dasar mengacu pada arsitektur Qwen3 yang diperkecil. Data latih berupa Wikipedia Indonesia, sekitar 40 juta karakter. Pembanding memakai 8 head K/V dan proyeksi q/o utuh.</p>
+
+<h3>5. Hasil</h3>
+<div class="wrap"><table><tr><th>Model</th><th>Parameter</th><th>Val loss</th></tr><tr><td>Biasa (K/V 8 head, q/o utuh)</td><td>10,69 juta</td><td>1,082</td></tr><tr><td>Hemat (K/V 1 head, q/o low-rank)</td><td>8,43 juta</td><td>1,120</td></tr></table></div>
+<figure><div class="bar">Biasa<b>10,69 juta</b><i style="--w:100%"></i></div><div class="bar alt">Hemat<b>8,43 juta</b><i style="--w:78.9%"></i></div><figcaption>Gambar 2. Jumlah parameter. Sumbu mulai dari nol.</figcaption></figure>
+<figure><div class="bar">Biasa<b>1,082</b><i style="--w:96.6%"></i></div><div class="bar alt">Hemat<b>1,120</b><i style="--w:100%"></i></div><figcaption>Gambar 3. Validation loss per karakter, lebih rendah lebih baik. Sumbu mulai dari nol.</figcaption></figure>
+<div class="learn"><span class="tag">Membaca loss</span><p>Dengan cross-entropy berbasis logaritma natural, e<sup>loss</sup> disebut <i>perplexity</i>. Nilainya sekitar 2,95 (biasa) dan 3,06 (hemat): kira-kira seperti model ragu di antara tiga pilihan karakter.</p></div>
+
+<h3>6. Kesimpulan dan keterbatasan</h3>
+<p>Ada kompromi antara ukuran dan kualitas. Varian hemat layak dipertimbangkan jika memori lebih penting daripada selisih loss.</p>
+<ul><li>Belum diulang dengan beberapa seed.</li><li>Dua perubahan diuji sekaligus, jadi pengaruh masing-masing belum terpisah.</li><li>Kecepatan dan memori inferensi tidak diukur.</li><li>Jumlah step dan hyperparameter belum didokumentasikan di sini.</li></ul>
+<p><b>Berikutnya:</b> ablasi satu per satu, pembanding berukuran setara, dan beberapa seed.</p>
+</article>
+
+<article id="quantization">
+<p class="meta">Neuron Zenith Research · NZ-002 · Desember 2026 · Catatan teknis, belum peer review</p>
+<h2>Quantization pada Qwen3-0.6B: memori dan kualitas keluaran</h2>
+<div class="abs"><span class="tag">Abstrak</span><p>Kami menjalankan Qwen3-0.6B dalam presisi 16, 8, dan 4-bit di GPU T4 (Google Colab). Mode 4-bit memakai memori sekitar 55% lebih kecil daripada 16-bit. Namun jawaban bahasa Indonesia sudah tidak akurat sejak 16-bit.</p></div>
+
+<h3>1. Dasar: apa itu quantization?</h3>
+<p>Bobot model adalah angka. Quantization menyimpannya dengan bit lebih sedikit. 4-bit hanya punya 16 tingkat nilai, sedangkan 8-bit punya 256, sehingga pembulatannya lebih kasar.</p>
+
+<h3>2. Metode dan hasil</h3>
+<p>Model yang sama dimuat dalam tiga presisi, lalu memori dicatat dan jawaban diamati secara kualitatif.</p>
+<div class="wrap"><table><tr><th>Presisi</th><th>Memori</th><th>Hemat</th><th>Pengamatan</th></tr><tr><td>16-bit</td><td>1,19 GB</td><td>-</td><td>Tidak akurat</td></tr><tr><td>8-bit</td><td>0,75 GB</td><td>37%</td><td>Paling lambat</td></tr><tr><td>4-bit</td><td>0,53 GB</td><td>55%</td><td>Repetitif</td></tr></table></div>
+
+<h3>3. Mengapa 4-bit tidak seperempat dari 16-bit?</h3>
+<p>Dihitung dari konfigurasi Qwen3-0.6B, ada sekitar 596 juta parameter unik. Sekitar 156 juta di antaranya adalah tabel embedding (151.936 token × 1.024). Jika embedding tetap 16-bit dan bobot lainnya dikuantisasi, hitungannya cocok dengan pengukuran.</p>
+<div class="learn"><span class="tag">Coba sendiri</span><div class="seg" style="margin-top:12px"><button data-b="16">16-bit</button><button data-b="8">8-bit</button><button data-b="4">4-bit</button></div><div id="q" aria-live="polite"></div></div>
+<p class="muted">Ini perhitungan dengan satuan 1 GB = 10⁹ byte dan mengabaikan overhead. Lapisan mana yang benar-benar dikuantisasi belum kami periksa di model.</p>
+
+<h3>4. Pembahasan dan keterbatasan</h3>
+<p>Karena 16-bit pun sudah keliru, quantization bukan satu-satunya sumber masalah. Ukuran model mungkin berperan, tetapi belum diuji.</p>
+<ul><li>Penilaian jawaban kualitatif, tanpa benchmark baku.</li><li>Angka kecepatan tidak dilaporkan.</li><li>Hanya satu model dan satu perangkat.</li></ul>
+</article>
+
+<article id="istilah"><h2>Kamus singkat</h2>
+<details><summary>Parameter</summary><p>Angka yang dipelajari model saat training.</p></details>
+<details><summary>Validation loss</summary><p>Ukuran kesalahan pada data yang tidak dipakai untuk melatih.</p></details>
+<details><summary>Ablasi</summary><p>Menguji satu perubahan pada satu waktu untuk tahu pengaruhnya.</p></details>
+<details><summary>Seed</summary><p>Angka awal pengacakan. Beberapa seed menunjukkan apakah hasilnya stabil.</p></details>
+<h3>Referensi</h3><ul><li>N. Shazeer. <a href="https://arxiv.org/abs/1911.02150">Fast Transformer Decoding: One Write-Head is All You Need</a>, 2019.</li><li>Qwen Team. <a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>, 2025.</li></ul></article>
+</main>
+<script>
+for(const [id,y,n] of [["a",30,8],["b",126,1]]){let h="";for(let i=0;i<8;i++){const x=20+i*40;h+=`<circle cx="${x}" cy="${y+8}" r="9"/><path d="M${x} ${y+17}L${n==8?x:160} ${y+38}" stroke="currentColor" style="stroke:var(--muted)"/>`;if(n==8)h+=`<rect x="${x-10}" y="${y+38}" width="20" height="16" rx="4"/>`}if(n==1)h+=`<rect x="130" y="${y+38}" width="60" height="16" rx="4"/>`;document.getElementById(id).innerHTML=h}
+const r=document.getElementById("r"),f=n=>n.toLocaleString("id-ID");
+const low=()=>document.getElementById("rout").innerHTML=`r = <b>${r.value}</b>: ${f(2*384*r.value)} vs ${f(384*384)} parameter (hemat <b>${Math.round((1-2*r.value/384)*100)}%</b>) per matriks.`;r.oninput=low;low();
+const real={16:"1,19",8:"0,75",4:"0,53"},bs=[...document.querySelectorAll(".seg button")];
+function q(b){const E=155.58e6,T=596.05e6,g=(E*2+(T-E)*b/8)/1e9;bs.forEach(x=>x.setAttribute("aria-pressed",x.dataset.b==b));document.getElementById("q").innerHTML=`<p><span class="big">${g.toFixed(2).replace(".",",")} GB</span>perhitungan · pengukuran kami: ${real[b]} GB</p>`}
+bs.forEach(x=>x.onclick=()=>q(+x.dataset.b));q(4);
+addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;document.getElementById("prog").style.width=(m?scrollY/m*100:0)+"%"},{passive:true});
+</script></body></html>
